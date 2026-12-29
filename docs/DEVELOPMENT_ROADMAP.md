@@ -4,9 +4,11 @@
 
 - Ledger posting, transfer cancellation, duplicate submission and group account validation in automated SQLite tests.
 - Fixed deposit estimates and report aggregation in automated tests.
-- PostgreSQL 17 local installation, database creation and initial migration.
+- Family directory batches, duplicate email checks and member selection for accounts, transactions and reports.
+- PostgreSQL 17 local installation, database creation and migrations.
 - React production build and TypeScript checking.
-- Git repository initialization and a CI workflow for backend tests and frontend builds.
+- Git repository initialization, GitHub push and a CI workflow for backend tests and frontend builds.
+- Windows sign-in supervisor for local services on the configured machine.
 
 ## Implemented with limited verification
 

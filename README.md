@@ -6,7 +6,9 @@ HomeTally is a local family finance workspace for manually recording bank and ca
 
 This is an **unfinished local development application**. It has no sign-in or membership authorization. Anyone who can reach the API can read or change all records. Do not enter real financial data or deploy it to a network.
 
-Implemented features include family workspaces, bank and cash accounts, ledger-based income, expenses and transfers, cancellation, fixed deposit estimates, monthly reports and CSV export. The browser interface uses React, TypeScript and Vite. The API uses FastAPI, SQLAlchemy, Alembic and PostgreSQL 17.
+Implemented features include family workspaces, a member directory, bank and cash accounts, ledger-based income, expenses and transfers, cancellation, fixed deposit estimates, monthly reports and CSV export. The browser interface uses React, TypeScript and Vite. The API uses FastAPI, SQLAlchemy, Alembic and PostgreSQL 17.
+
+The member directory stores names and emails for local testing. Adding a member does not create a login, send an invitation or grant access. Account and transaction forms select members from the current family. Reports can filter by member.
 
 ## Open the app
 
@@ -16,7 +18,7 @@ After setup, run `scripts\start.cmd` from the project root to start PostgreSQL a
 
 ## Automatic startup on Windows
 
-The **HomeTally Local Supervisor** scheduled task starts at Windows sign-in and checks the local services every 15 seconds. It also runs on battery power. Open http://127.0.0.1:5173/ after signing in. The laptop must be powered on and awake.
+The **HomeTally Local Supervisor** scheduled task on the configured Windows development machine starts at sign-in and checks the local services every 15 seconds. It also runs on battery power. Open http://127.0.0.1:5173/ after signing in. The laptop must be powered on and awake. The task is machine-local and is not installed by cloning the repository.
 
 View status with `Get-ScheduledTask -TaskName 'HomeTally Local Supervisor'`. Logs are in `runtime-logs/`. The task can be stopped or disabled in Windows Task Scheduler. Avoid running the manual launcher alongside the supervisor.
 
@@ -46,9 +48,9 @@ Set-Location backend
 ../.venv/Scripts/alembic.exe upgrade head
 ```
 
-The included Windows PostgreSQL binaries are for local development. The initialized cluster uses PostgreSQL's default local trust authentication. The app is unsuitable for shared machines or deployment with this configuration.
+The included Windows PostgreSQL binaries are for local development. The initialized cluster uses PostgreSQL's default local trust authentication. The app is unsuitable for shared machines or deployment with this configuration. Skip initialization if the cluster already exists.
 
-Start the API and frontend in separate terminals from the project root.
+For a manually managed session, start the API and frontend in separate terminals from the project root. Do not start duplicate services if the supervisor is already running.
 
 ```powershell
 Set-Location backend
@@ -73,22 +75,45 @@ Backend tests use a temporary SQLite database. The migration has also been appli
 
 ## Using the workspace
 
-Create a family using **+ Family**. Open Accounts to add bank or cash opening balances. Use Transactions to record income, expenses or transfers. Transfers and opening balances do not count as income. Fixed deposits are entered separately and their maturity values are estimates. Reports supports date ranges and CSV downloads.
+1. Create a family using **+ Family**, then open its card on Home.
+2. Open **Members** and choose **+ Add members**. Use **+ Another member** to enter multiple names and emails.
+3. Open **Accounts** and add a BANK or CASH account with its opening balance, date and responsible member.
+4. Open **Transactions** to record income, expenses or transfers. Select the relevant member from the family list. Transfers require a destination account.
+5. Open **Fixed deposits** to record a deposit. Maturity values are estimates.
+6. Open **Reports** to filter by dates and member or download a CSV.
+
+Transfers and opening balances do not count as income. Cancellation preserves the transaction and adds compensating ledger entries. Fixed deposits do not yet move money from a bank account automatically.
 
 ## Documentation
 
-See [architecture and database](docs/ARCHITECTURE.md), [API](docs/API_DOCUMENTATION.md), [database operations](docs/DATABASE.md) and [status and roadmap](docs/DEVELOPMENT_ROADMAP.md).
+See the detailed [project handover](agent.md), [architecture](docs/ARCHITECTURE.md), [API](docs/API_DOCUMENTATION.md), [database operations](docs/DATABASE.md) and [status and roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
-No screenshots are included yet. No GitHub remote or deployment has been configured.
+The handover includes the product goal, architecture, data model, API inventory, development history, verification and remaining work. No screenshots or cloud deployment are included yet.
+
+## Project layout
+
+```text
+HomeTally/
+  agent.md                 Detailed project handover
+  backend/app/             FastAPI routes, models and database sessions
+  backend/alembic/         Database migrations
+  backend/tests/           Automated API and finance tests
+  frontend/src/            React screens and styles
+  database/                Local PostgreSQL package and creation helper
+  scripts/                 Setup, launch and Windows supervisor
+  docs/                    Architecture, API, database and roadmap notes
+  .github/workflows/       CI checks
+```
 
 ## Git and CI
 
-Git is initialized on the `main` branch. The workflow in `.github/workflows/ci.yml` runs tests and builds on pushes and pull requests. GitHub-hosted runner usage may have limits or charges depending on your plan. Local development requires no paid services.
+The configured repository is [yashvi2906/HomeTally](https://github.com/yashvi2906/HomeTally), using the `main` branch. The workflow in `.github/workflows/ci.yml` runs tests and builds on pushes and pull requests. GitHub-hosted runner usage may have limits or charges depending on your plan. Local development requires no paid services.
 
 ```powershell
 git status
 git add .
-git commit -m "Initial HomeTally application"
+git commit -m "Describe your changes"
+git push origin main
 ```
 
-After creating a repository, configure its URL with `git remote add origin YOUR_GITHUB_REPOSITORY_URL`. Push only when you have reviewed the files and approved publishing them.
+For a fresh clone, check `git remote -v` to see the configured remote. Keep local database files, virtual environments and runtime logs out of commits.

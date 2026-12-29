@@ -11,9 +11,12 @@ The schema is defined in `backend/app/models.py` and its initial migration in `b
 | Table | Purpose |
 | --- | --- |
 | groups | Family workspace names and IDs |
-| accounts | Group, name, bank/cash kind, opening amount and date, holder and active flag |
-| transactions | Group, source and optional destination, type, amount, description, category, member, date, status and creation time |
+| family_members | Group, name and email, with unique email per group |
+| accounts | Group, name, bank/cash kind, opening amount and date, holder name, optional member reference and active flag |
+| transactions | Group, source and optional destination, type, amount, description, category, member name and optional member reference, date, status and creation time |
 | ledger_entries | Signed amounts linked to group, account and transaction; phase distinguishes posting and cancellation |
 | deposits | Group, bank, principal, annual rate, start and maturity dates, compounding frequency and status |
 
 IDs are UUID strings. Foreign keys connect records. Ledger entries have a unique transaction/account/phase constraint. The database does not yet enforce composite group foreign keys.
+
+The frontend uses a shared member dropdown for account responsibility, transaction attribution and report filtering. Historical records containing only a member name retain that name and do not automatically acquire a directory reference. See [agent.md](../agent.md) for the full handover.
