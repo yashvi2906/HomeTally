@@ -2,6 +2,7 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Annotated, Literal
 from uuid import UUID
+import re
 import csv
 import io
 from fastapi.responses import Response
@@ -10,7 +11,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select, func
 from .database import Base, engine, Session
-from .models import Group, Account, Transaction, Entry, Deposit
+from .models import Group, Account, Transaction, Entry, Deposit, FamilyMember
 
 app = FastAPI(title="HomeTally", version="0.1")
 Money = Annotated[Decimal, Field(max_digits=18, decimal_places=2)]
@@ -23,12 +24,19 @@ def wire(value):
         return {k: wire(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [wire(v) for v in value]
-    if isinstance(value, (Group, Account, Transaction, Deposit)):
+    if isinstance(value, (Group, Account, Transaction, Deposit, FamilyMember)):
         return {c.key: wire(getattr(value, c.key)) for c in inspect(value).mapper.column_attrs}
     return value
 
 class GroupInput(BaseModel):
     name: str = Field(min_length=1, max_length=120)
+
+class MemberInput(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: str = Field(min_length=3, max_length=254)
+
+class MemberBatch(BaseModel):
+    members: Annotated[list[MemberInput], Field(min_length=1, max_length=100)]
 
 class AccountInput(BaseModel):
     name: str = Field(min_length=1, max_length=120)
@@ -36,6 +44,7 @@ class AccountInput(BaseModel):
     opening: Annotated[Money, Field(ge=0)]
     opening_date: date
     holder: str = Field(default="", max_length=120)
+    holder_member_id: str | None = None
 
 class TransactionInput(BaseModel):
     id: UUID
@@ -46,6 +55,7 @@ class TransactionInput(BaseModel):
     description: str = Field(min_length=1, max_length=250)
     category: str = Field(default="", max_length=120)
     member: str = Field(default="", max_length=120)
+    member_id: str | None = None
     date: date
 
 class DepositInput(BaseModel):
@@ -65,6 +75,13 @@ def account_for(db, gid, aid):
     if not a or not a.active:
         raise HTTPException(400, "Account is unavailable in this group")
     return a
+
+def member_for(db, gid, mid):
+    member = db.scalar(select(FamilyMember).where(
+        FamilyMember.id == mid, FamilyMember.group_id == gid))
+    if not member:
+        raise HTTPException(400, "Select a member of this family")
+    return member
 
 def balance(db, a):
     total = db.scalar(select(func.coalesce(func.sum(Entry.amount), 0)).where(
@@ -90,6 +107,32 @@ def create_group(data: GroupInput):
         db.flush()
         return wire(g)
 
+@app.get("/api/v1/groups/{gid}/members")
+def list_members(gid: str):
+    with Session() as db:
+        require_group(db, gid)
+        return wire(list(db.scalars(select(FamilyMember).where(
+            FamilyMember.group_id == gid).order_by(FamilyMember.name))))
+
+@app.post("/api/v1/groups/{gid}/members", status_code=201)
+def add_members(gid: str, data: MemberBatch):
+    with Session.begin() as db:
+        require_group(db, gid)
+        existing = set(db.scalars(select(FamilyMember.email).where(FamilyMember.group_id == gid)))
+        records = []
+        for member in data.members:
+            name, email = member.name.strip(), member.email.strip().lower()
+            if not name or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+                raise HTTPException(400, "Enter a name and valid email for every member")
+            if email in existing:
+                raise HTTPException(409, "Email already listed in this family: " + email)
+            existing.add(email)
+            record = FamilyMember(group_id=gid, name=name, email=email)
+            db.add(record)
+            records.append(record)
+        db.flush()
+        return wire(records)
+
 @app.get("/api/v1/groups/{gid}/accounts")
 def accounts(gid: str):
     with Session() as db:
@@ -102,7 +145,14 @@ def accounts(gid: str):
 def create_account(gid: str, data: AccountInput):
     with Session.begin() as db:
         require_group(db, gid)
-        a = Account(group_id=gid, **data.model_dump())
+        values = data.model_dump()
+        if data.holder_member_id:
+            member = db.scalar(select(FamilyMember).where(
+                FamilyMember.id == data.holder_member_id, FamilyMember.group_id == gid))
+            if not member:
+                raise HTTPException(400, "Select a member of this family")
+            values["holder"] = member.name
+        a = Account(group_id=gid, **values)
         db.add(a)
         db.flush()
         return wire(a)
@@ -118,9 +168,12 @@ def transactions(gid: str):
 def post_transaction(gid: str, data: TransactionInput):
     with Session.begin() as db:
         require_group(db, gid)
+        values = data.model_dump()
+        if data.member_id:
+            values["member"] = member_for(db, gid, data.member_id).name
         old = db.get(Transaction, str(data.id))
         if old:
-            fields = data.model_dump(exclude={"id"})
+            fields = {k: v for k, v in values.items() if k != "id"}
             if old.group_id != gid or any(getattr(old, k) != v for k, v in fields.items()):
                 raise HTTPException(409, "Transaction ID already used")
             return wire(old)
@@ -135,7 +188,7 @@ def post_transaction(gid: str, data: TransactionInput):
                 raise HTTPException(400, "Date precedes destination opening")
         elif data.destination_id:
             raise HTTPException(400, "Destination is only for transfers")
-        t = Transaction(group_id=gid, **{**data.model_dump(), "id": str(data.id)})
+        t = Transaction(group_id=gid, **{**values, "id": str(data.id)})
         db.add(t)
         db.flush()
         signed = data.amount if data.kind == "Income" else -data.amount
@@ -199,7 +252,7 @@ def summary(gid: str):
         result["assets"] = result["bank"] + result["cash"] + result["fd"]
         return wire(result)
 
-def report_rows(db, gid, start, end, kind, member, account):
+def report_rows(db, gid, start, end, kind, member, account, member_id=None):
     require_group(db, gid)
     if start and end and start > end:
         raise HTTPException(400, "Start date must precede end date")
@@ -212,6 +265,9 @@ def report_rows(db, gid, start, end, kind, member, account):
         query = query.where(Transaction.kind == kind)
     if member:
         query = query.where(Transaction.member == member)
+    if member_id:
+        member_for(db, gid, member_id)
+        query = query.where(Transaction.member_id == member_id)
     if account:
         from sqlalchemy import or_
         query = query.where(or_(Transaction.account_id == account,
@@ -220,9 +276,10 @@ def report_rows(db, gid, start, end, kind, member, account):
 
 @app.get("/api/v1/groups/{gid}/reports")
 def reports(gid: str, start: date | None = None, end: date | None = None,
-            kind: str | None = None, member: str | None = None, account: str | None = None):
+            kind: str | None = None, member: str | None = None, account: str | None = None,
+            member_id: str | None = None):
     with Session() as db:
-        rows = report_rows(db, gid, start, end, kind, member, account)
+        rows = report_rows(db, gid, start, end, kind, member, account, member_id)
         monthly = {}
         categories = {}
         for t in rows:
@@ -238,9 +295,10 @@ def reports(gid: str, start: date | None = None, end: date | None = None,
 
 @app.get("/api/v1/groups/{gid}/reports.csv")
 def report_csv(gid: str, start: date | None = None, end: date | None = None,
-               kind: str | None = None, member: str | None = None, account: str | None = None):
+               kind: str | None = None, member: str | None = None, account: str | None = None,
+               member_id: str | None = None):
     with Session() as db:
-        rows = report_rows(db, gid, start, end, kind, member, account)
+        rows = report_rows(db, gid, start, end, kind, member, account, member_id)
         out = io.StringIO(newline="")
         writer = csv.writer(out)
         writer.writerow(["Date", "Description", "Type", "Amount", "Category", "Member", "Status"])

@@ -11,6 +11,6 @@ if (!(Test-Path (Join-Path $data 'PG_VERSION'))) {
 }
 & (Join-Path $bin 'pg_ctl.exe') -D $data status
 if ($LASTEXITCODE -ne 0) {
-    & (Join-Path $bin 'pg_ctl.exe') -D $data -l (Join-Path $root 'database/postgres.log') start
+    & (Join-Path $bin 'pg_ctl.exe') -D $data -l (Join-Path $root 'database/postgres.log') -o '-p 55432' start
     if ($LASTEXITCODE -ne 0) { throw 'Database startup failed.' }
 }

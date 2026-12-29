@@ -12,6 +12,6 @@ try { npm ci; if ($LASTEXITCODE -ne 0) { throw 'Frontend installation failed.' }
 & ./scripts/start-db.ps1
 & ./.venv/Scripts/python.exe database/create_database.py
 if ($LASTEXITCODE -ne 0) { throw 'Database creation failed.' }
-$env:DATABASE_URL = 'postgresql+psycopg://postgres@127.0.0.1:5432/hometally'
+$env:DATABASE_URL = 'postgresql+psycopg://postgres@127.0.0.1:55432/hometally'
 Push-Location backend
 try { & ../.venv/Scripts/alembic.exe upgrade head; if ($LASTEXITCODE -ne 0) { throw 'Migration failed.' } } finally { Pop-Location }

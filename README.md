@@ -12,6 +12,14 @@ Implemented features include family workspaces, bank and cash accounts, ledger-b
 
 Visit [HomeTally](http://127.0.0.1:5173). API documentation is at [Swagger UI](http://127.0.0.1:8000/docs).
 
+After setup, run `scripts\start.cmd` from the project root to start PostgreSQL and open separate API and web windows. Close those windows to stop the API and web server. PostgreSQL can be stopped with `pg_ctl.exe -D database/pgdata stop` from its binary directory, using the absolute path to the data directory if needed.
+
+## Automatic startup on Windows
+
+The **HomeTally Local Supervisor** scheduled task starts at Windows sign-in and checks the local services every 15 seconds. It also runs on battery power. Open http://127.0.0.1:5173/ after signing in. The laptop must be powered on and awake.
+
+View status with `Get-ScheduledTask -TaskName 'HomeTally Local Supervisor'`. Logs are in `runtime-logs/`. The task can be stopped or disabled in Windows Task Scheduler. Avoid running the manual launcher alongside the supervisor.
+
 ## Windows setup
 
 Install Python 3.13 and Node.js 18 or newer with npm. From the project directory, run the following commands in PowerShell. The scripts under `scripts/` provide equivalent shortcuts where script execution is permitted.
@@ -32,7 +40,7 @@ Start PostgreSQL with the following commands. Initialize the cluster only if `da
 ```powershell
 $bin = './database/node_modules/@embedded-postgres/windows-x64/native/bin'
 & "$bin/initdb.exe" -D ./database/pgdata -U postgres -E UTF8 --locale=C
-& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log start
+& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log -o "-p 55432" start
 ./.venv/Scripts/python.exe database/create_database.py
 Set-Location backend
 ../.venv/Scripts/alembic.exe upgrade head

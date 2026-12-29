@@ -13,6 +13,14 @@ class Group(Base):
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     name: Mapped[str] = mapped_column(String(120))
 
+class FamilyMember(Base):
+    __tablename__ = "family_members"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    group_id: Mapped[str] = mapped_column(ForeignKey("groups.id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(254))
+    __table_args__ = (UniqueConstraint("group_id", "email"),)
+
 class Account(Base):
     __tablename__ = "accounts"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -22,6 +30,7 @@ class Account(Base):
     opening: Mapped[Decimal] = mapped_column(Numeric(18, 2))
     opening_date: Mapped[date] = mapped_column(Date)
     holder: Mapped[str] = mapped_column(String(120), default="")
+    holder_member_id: Mapped[str | None] = mapped_column(ForeignKey("family_members.id"))
     active: Mapped[bool] = mapped_column(default=True)
     __table_args__ = (CheckConstraint("kind IN ('BANK','CASH')"),)
 
@@ -36,6 +45,7 @@ class Transaction(Base):
     description: Mapped[str] = mapped_column(String(250))
     category: Mapped[str] = mapped_column(String(120), default="")
     member: Mapped[str] = mapped_column(String(120), default="")
+    member_id: Mapped[str | None] = mapped_column(ForeignKey("family_members.id", name="transactions_member_id_fkey"))
     date: Mapped[date] = mapped_column(Date)
     status: Mapped[str] = mapped_column(String(12), default="Posted")
     created: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

@@ -9,3 +9,4 @@ dist/
 *.log
 database/backups/
 database/pgdata/
+runtime-logs/

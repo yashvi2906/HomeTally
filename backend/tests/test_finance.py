@@ -72,3 +72,32 @@ def test_deposit_estimate():
     estimate = Decimal(str(client.get(path).json()[0]["estimated_maturity"]))
     assert Decimal("108000") < estimate < Decimal("109000")
     assert client.post(path, json={**body, "maturity": "2024-01-01"}).status_code == 400
+
+def test_family_directory():
+    gid = client.post("/api/v1/groups", json={"name": "Directory"}).json()["id"]
+    path = "/api/v1/groups/" + gid + "/members"
+    batch = {"members": [{"name": "Parent", "email": "parent@example.com"},
+                         {"name": "Child", "email": "child@example.com"}]}
+    assert client.post(path, json=batch).status_code == 201
+    assert len(client.get(path).json()) == 2
+    assert client.post(path, json=batch).status_code == 409
+    assert client.post(path, json={"members": [{"name": "Bad", "email": "invalid"}]}).status_code == 400
+    member = client.get(path).json()[0]
+    account = {"name": "Cash", "kind": "CASH", "opening": "15000",
+               "opening_date": "2026-01-01", "holder_member_id": member["id"]}
+    response = client.post("/api/v1/groups/" + gid + "/accounts", json=account)
+    assert response.status_code == 201
+    assert response.json()["holder"] == member["name"]
+    other = client.post("/api/v1/groups", json={"name": "Other"}).json()["id"]
+    assert client.post("/api/v1/groups/" + other + "/accounts", json=account).status_code == 400
+    tx = {"id": str(uuid4()), "account_id": response.json()["id"], "kind": "Expense",
+          "amount": "100", "description": "Groceries", "date": "2026-02-01",
+          "member_id": member["id"]}
+    path = "/api/v1/groups/" + gid + "/transactions"
+    posted = client.post(path, json=tx)
+    assert posted.status_code == 201
+    assert posted.json()["member"] == member["name"]
+    assert client.post(path, json=tx).status_code == 201
+    assert client.post(path, json={**tx, "id": str(uuid4()), "member_id": "missing"}).status_code == 400
+    report = client.get("/api/v1/groups/" + gid + "/reports?member_id=" + member["id"])
+    assert report.json()["count"] == 1
