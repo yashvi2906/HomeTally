@@ -10,3 +10,5 @@ dist/
 database/backups/
 database/pgdata/
 runtime-logs/
+test-results/
+playwright-report/

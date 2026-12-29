@@ -1,0 +1,28 @@
+/* Colours of the approved design. The greys are pure grey; only charts and the chosen UI colour have hue. */
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #F0F0F0; --sheet: #FFFFFF; --ink: #161616; --sec: #575757; --line: #D2D2D2;
+  --head: #F7F7F7; --sel: #EBEBEB; --tab: #E3E3E3; --on: #FFFFFF;
+  --green: #0B6B4F; --teal: #0B6470; --blue: #1D4FC4; --plum: #7A2E78; --red: #B3261E; --orange: #A0450A;
+  /* Chart slots. The order keeps neighbours apart for colour-blind people. */
+  --c0: #008a17; --c1: #6a4ce2; --c2: #ec4647; --c3: #257de0; --c4: #f47230; --c5: #00b894; --c6: #f2a600; --c7: #ee7fac;
+  --c0-ink: #FFFFFF; --c1-ink: #FFFFFF; --c2-ink: #111111; --c3-ink: #111111;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0E0E0E; --sheet: #1A1A1A; --ink: #EDEDED; --sec: #A6A6A6; --line: #363636;
+  --head: #212121; --sel: #2B2B2B; --tab: #141414; --on: #141414;
+  --green: #5CC79E; --teal: #62C5D2; --blue: #93B4FF; --plum: #E0A0DC; --red: #FF9A8F; --orange: #F2A25C;
+  --c0: #0aac23; --c1: #9887ef; --c2: #eb6263; --c3: #338ced; --c4: #e76624; --c5: #00a888; --c6: #d28e05; --c7: #e24d8b;
+  --c0-ink: #111111; --c1-ink: #111111; --c2-ink: #111111; --c3-ink: #111111;
+}
+
+/* The UI colour: the main button, the key words of a sentence and money coming in. It never changes a chart. */
+[data-colour="mono"] { --accent: var(--ink); }
+[data-colour="green"] { --accent: var(--green); }
+[data-colour="teal"] { --accent: var(--teal); }
+[data-colour="blue"] { --accent: var(--blue); }
+[data-colour="plum"] { --accent: var(--plum); }
+[data-colour="red"] { --accent: var(--red); }
+[data-colour="orange"] { --accent: var(--orange); }

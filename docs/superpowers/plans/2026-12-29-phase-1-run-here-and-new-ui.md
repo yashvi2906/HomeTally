@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Work on branch `rajiv-dev` in `C:/Users/admin/Desktop/HomeTally`. Never push.
-- One local commit per task, only if Rajiv has allowed commits. Workers never commit; the orchestrator does after re-checking.
+- **Nobody but Rajiv commits.** Skip every "Commit" step below. Its message is only a suggestion for Rajiv.
 - Every worker first reads `rules.md`, `C:/Users/admin/Desktop/skills.txt`, the spec and its own task. Workers do not edit `agent.md` or `rules.md`.
 - Workers are Sonnet 5.6 at extra high effort. At most two run at once, one per lane.
 - Python 3.12 or newer. Node 22.12 or newer. No Docker, no paid service, and the running app makes no request outside this PC.

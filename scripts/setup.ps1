@@ -7,8 +7,11 @@ if (!(Test-Path '.venv/Scripts/python.exe')) {
 }
 & ./.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 if ($LASTEXITCODE -ne 0) { throw 'Python installation failed.' }
-Push-Location database
-try { npm ci; if ($LASTEXITCODE -ne 0) { throw 'PostgreSQL installation failed.' } } finally { Pop-Location }
+# npm ci deletes node_modules first, which would half remove the programs of a running database.
+if (!(Test-Path 'database/node_modules/@embedded-postgres/windows-x64/native/bin/pg_ctl.exe')) {
+    Push-Location database
+    try { npm ci; if ($LASTEXITCODE -ne 0) { throw 'PostgreSQL installation failed.' } } finally { Pop-Location }
+}
 Push-Location frontend
 try { npm ci; if ($LASTEXITCODE -ne 0) { throw 'Frontend installation failed.' } } finally { Pop-Location }
 & ./scripts/start-db.ps1

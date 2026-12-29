@@ -1,0 +1,68 @@
+/* Overview and account pages. Sizes are copied from docs/design/mix-desktop.html and mix-phone.html. */
+.ov-sentence { max-width: 23em; margin: 0 0 32px; font-family: var(--serif); font-size: 40px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.22; text-wrap: balance; overflow-wrap: anywhere; }
+.ov-key { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.ov-h2 { margin: 0; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+.ov-quiet { color: var(--sec); }
+
+.ov-first { margin-bottom: 32px; }
+
+.ov-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; margin-top: 44px; }
+.ov-sits { flex: 1 1 270px; min-width: 0; }
+.ov-statement { flex: 999 1 600px; min-width: 0; }
+
+.ov-accounts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 10px -12px 0; padding: 0; list-style: none; }
+.ov-accounts button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 11px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); text-align: left; }
+.ov-accounts button:hover { background: var(--head); }
+.ov-accounts button[aria-current] { background: var(--sel); }
+.ov-two { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.ov-name { font-weight: 500; }
+.ov-small { color: var(--sec); font-size: 13px; }
+.ov-family-total { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--ink); font-weight: 600; }
+
+.ov-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 14px; }
+.ov-link { min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: transparent; color: var(--ink); font-weight: 500; }
+.ov-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.ov-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.ov-table table { width: 100%; }
+.ov-table th, .ov-table td { height: 46px; padding: 8px clamp(8px, 1.2vw, 16px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; }
+.ov-table tr > :last-child { border-right: 0; }
+.ov-table thead th { height: 40px; background: var(--head); color: var(--sec); font-size: 13px; font-weight: 500; }
+.ov-table tbody th, .ov-table tfoot th { color: var(--sec); white-space: nowrap; }
+.ov-table tfoot th, .ov-table tfoot td { border-bottom: 0; background: var(--head); font-weight: 600; }
+.ov-table .ov-wide { width: 32%; }
+.ov-table .ov-third { width: 18%; }
+.ov-table .ov-text { overflow-wrap: anywhere; }
+.ov-table .ov-num { text-align: right; white-space: nowrap; }
+.ov-table .ov-balance { font-weight: 500; }
+.ov-in { color: var(--accent); }
+
+.ov-lines { margin: 0; padding: 0; list-style: none; }
+.ov-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.ov-what { font-weight: 500; overflow-wrap: anywhere; }
+.ov-money { font-weight: 500; text-align: right; }
+.ov-second { min-width: 0; color: var(--sec); font-size: 14px; overflow-wrap: anywhere; }
+.ov-right { text-align: right; }
+.ov-lines .ov-sum { font-weight: 600; }
+.ov-phone-note { display: none; margin: 0; color: var(--sec); font-size: 14px; }
+
+/* The list of accounts stands beside the statement where both fit. */
+.ov-account-page { container-type: inline-size; }
+.ov-account-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "list" "ledger"; }
+.ov-account-title { grid-area: title; }
+.ov-account-title .ov-sentence { max-width: 20em; margin-bottom: 8px; font-size: 34px; line-height: 1.25; }
+.ov-account-title > p:last-child { margin: 0 0 24px; color: var(--sec); }
+.ov-aside { grid-area: list; min-width: 0; margin-bottom: 32px; }
+.ov-aside .button { margin-top: 12px; }
+.ov-ledger { grid-area: ledger; min-width: 0; }
+
+@container (min-width: 900px) {
+  .ov-account-grid { grid-template-columns: 270px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "list title" "list ledger"; column-gap: 40px; }
+}
+
+@media (max-width: 767px) {
+  .ov-sentence, .ov-account-title .ov-sentence { font-size: 29px; line-height: 1.27; }
+  .ov-sentence { margin-bottom: 24px; }
+  .ov-columns { margin-top: 32px; }
+  .ov-phone-note { display: block; }
+}

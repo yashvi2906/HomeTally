@@ -85,7 +85,7 @@ Read them from disk, not from memory. Read them again after a break, after the c
 
 ## 5. Git and delivery
 
-35. **Commit and push only when the owner asks,** and only to the agreed branch. Never create a branch nobody asked for.
+35. **Only the owner commits and pushes.** The orchestrator and the workers never commit, push, amend, reset, stash or create a branch, and never ask for it inside another approval. They leave the changes uncommitted and say what is ready. Reading Git is fine.
 36. **Keep each commit to one purpose.** Leave local data, dependencies, logs and secrets out.
 37. **Update the docs with the behaviour.** The README, API notes and `agent.md` must match the code.
 38. **Change outside systems only with approval.** This covers shared documents, trackers, accounts, certificates, deployments and anything that costs money.

@@ -1,0 +1,47 @@
+HOMETALLY: HOW TO RUN IT ON THIS PC
+Use PowerShell. Copy one block at a time.
+
+
+1. DATABASE (once after the PC starts)
+
+& "C:\Users\admin\Desktop\HomeTally\scripts\start-db.ps1"
+
+
+2. BACKEND (first PowerShell window, keep it open)
+
+cd C:\Users\admin\Desktop\HomeTally\backend
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+
+3. FRONTEND (second PowerShell window, keep it open)
+
+cd C:\Users\admin\Desktop\HomeTally\frontend
+npm run dev
+
+
+4. OPEN THE APP
+
+http://127.0.0.1:5173
+
+
+TO STOP
+
+Press Ctrl+C in both windows. Then stop the database:
+
+& "C:\Users\admin\Desktop\HomeTally\scripts\stop-db.ps1"
+
+
+GOOD TO KNOW
+
+- There is no sign-in yet. Anyone using this PC can open the app.
+- "Address already in use" in step 2, or "Found another Vite dev process" in
+  step 3, means that part is already running. Go to step 4.
+- "No reply from the server" in the app means step 1 or step 2 is not running.
+- Stop the frontend before you run the browser tests (npm run e2e).
+
+FIRST TIME ON A NEW PC
+
+Install Python 3.12 or newer and Node.js 22.12 or later, or 24. PowerShell must
+be allowed to run scripts. Then run this once, with the app stopped:
+
+& "C:\Users\admin\Desktop\HomeTally\scripts\setup.ps1"

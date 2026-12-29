@@ -44,6 +44,7 @@ The part in **bold** is underlined and takes the UI colour.
 | Spent more than came in | In December ₹40,000 came in and ₹52,000 went out, **₹12,000 more than came in**. |
 | Exactly even | In December ₹40,000 came in and **all of it went out**. |
 | Nothing recorded | Nothing is recorded for December yet. |
+| Only transfers or opening balances | No money came in or went out in December yet. |
 | Account, current month | Salary account now holds **₹1,86,400**, up ₹39,660 since 1 December. |
 | Account, past month | Salary account held **₹1,46,740** at the end of November, down ₹2,000 over the month. |
 | Account, no change | Replace "up ₹X" with "unchanged". |
@@ -52,7 +53,7 @@ The part in **bold** is underlined and takes the UI colour.
 
 - Slices are Kept plus the spending categories, together the month's income. When nothing is left over, or more went out than came in, there is no Kept slice and the whole pie is the spending.
 - Drag sideways to turn, drag up or down to tilt between 35 and 65 degrees. Hover lifts a slice by 11. A click, or picking its row in the list, turns it to the front and lifts it by 26.
-- Under the pie: the slice name, its amount and its entries.
+- Under the pie: the slice name, its amount and its entries. With more than four entries it shows the four largest and "and 26 more"; the Transactions page has them all.
 - The list beside the pie always shows name, share to one decimal place, and amount.
 - With reduced motion switched on, changes happen at once.
 - On touch screens a vertical swipe scrolls the page.
@@ -106,7 +107,7 @@ The mock-ups did not show these:
 
 - **Switching family:** the family name beside the logo goes back to the list of families.
 - **Phone navigation:** Overview, Entries, Accounts, Reports and More. More holds Fixed deposits, Members and Families.
-- **Older months:** an Earlier button before the first tab moves back six months, and a Later button returns. January shows its year, as in "Jan 27".
+- **Older months:** an Earlier button before the first tab moves back six months, and a Later button returns. January always shows its year, as in "Jan 27", and so does any month of another year, as in "Jul 25". Sentences name another year too, as in "In December 2025".
 - **Which colour a category gets:** categories are ranked by everything the family has ever spent on them. The top seven get slots 1 to 7. With more than seven, the first six keep their own slot and the rest become "Other" in slot 7.
 - **Slices are drawn in slot order,** not by size, so the checked colour order holds.
 - **Spelling:** "Groceries" and " groceries" count as one category.

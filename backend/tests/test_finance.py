@@ -1,18 +1,9 @@
-import os
-from tempfile import TemporaryDirectory
 from uuid import uuid4
 from decimal import Decimal
-import atexit
-
-temp = TemporaryDirectory()
-os.environ["DATABASE_URL"] = "sqlite:///" + temp.name.replace("\\", "/") + "/test.db"
 
 from fastapi.testclient import TestClient
 from app.main import app
-from app.database import Base, engine
-atexit.register(engine.dispose)
 
-Base.metadata.create_all(engine)
 client = TestClient(app)
 
 def test_ledger_and_transfers():

@@ -1,0 +1,92 @@
+/* The frame around every screen. Sizes are copied from docs/design/mix-desktop.html and mix-phone.html. */
+.shell-page { max-width: 1360px; margin: 0 auto; padding: 16px max(clamp(16px, 2.5vw, 32px), env(safe-area-inset-right)) 40px max(clamp(16px, 2.5vw, 32px), env(safe-area-inset-left)); }
+
+.shell-header { display: grid; grid-template-columns: auto minmax(0, max-content) minmax(max-content, 1fr) auto; grid-template-areas: "logo family nav actions"; align-items: center; column-gap: 28px; margin: 0; padding: 0 0 20px; color: var(--sec); }
+.shell-logo { grid-area: logo; font-size: 19px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.shell-family { grid-area: family; justify-self: start; min-width: 44px; max-width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-weight: 500; text-align: left; }
+.shell-family span { display: block; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.6; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.shell-family:hover span { text-decoration-color: currentColor; }
+.shell-nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 0 24px; min-width: 0; margin: 0; overflow: visible; }
+.shell-nav button { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--sec); font-weight: 400; }
+.shell-nav button:hover { text-decoration: underline; text-underline-offset: 3px; filter: none; }
+.shell-nav button[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.shell-actions { grid-area: actions; justify-self: end; position: relative; display: flex; gap: 8px; }
+.appearance-button, .shell-add { display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; min-width: 44px; border-radius: 6px; white-space: nowrap; }
+.appearance-button { padding: 0 14px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); font-weight: 500; }
+.appearance-button:hover { background: var(--head); filter: none; }
+.shell-add { padding: 0 18px; border: 0; background: var(--accent); color: var(--on); font-weight: 600; }
+.shell-add:hover { background: color-mix(in srgb, var(--accent) 86%, var(--sheet)); filter: none; }
+.icon { flex: none; }
+
+.shell-menu { position: absolute; z-index: 5; display: grid; width: 232px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-size: 14px; }
+.appearance-menu { top: calc(100% + 8px); right: 0; gap: 10px; padding: 16px; }
+.appearance-heading { font-weight: 600; }
+.appearance-modes { display: flex; gap: 8px; }
+.appearance-mode { flex: 1; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); font-weight: 500; }
+.appearance-colour-head { display: flex; justify-content: space-between; margin-top: 6px; }
+.appearance-colour-name { color: var(--sec); }
+.appearance-colours { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 -2px; }
+.appearance-swatch { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; }
+.appearance-swatch span { width: 26px; height: 26px; border-radius: 13px; forced-color-adjust: none; }
+.appearance-mode[aria-pressed="true"], .appearance-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* The tabs sit on the top edge of the sheet. Only the months scroll sideways when they do not fit. */
+.month-tabs { display: flex; gap: 4px; margin: 0; padding: 0 24px; }
+.month-row { position: relative; display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.month-row::-webkit-scrollbar { display: none; }
+.month-tabs button { flex: none; height: 44px; min-width: 72px; padding: 0 6px; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--tab); color: var(--sec); font-weight: 400; }
+.month-tabs button:hover { color: var(--ink); filter: none; }
+.month-tabs button[aria-pressed="true"] { background: var(--sheet); color: var(--ink); font-weight: 600; }
+.month-tabs .month-step { min-width: 44px; padding: 0 10px; border: 0; background: transparent; }
+.month-tabs .month-step:hover { text-decoration: underline; text-underline-offset: 3px; filter: none; }
+/* Inside the tab, because the scrolling row would cut off a ring drawn around it. */
+.month-tabs button:focus-visible { outline-offset: -4px; }
+
+.shell-sheet { max-width: none; min-width: 0; margin: 0; padding: 36px clamp(16px, 3vw, 40px) 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--ink); }
+.shell-bar { display: none; }
+
+/* Below this width the six pages no longer fit beside the buttons, so they take a row of their own. */
+@media (max-width: 1199px) {
+  .shell-header { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "logo family actions" "nav nav nav"; row-gap: 4px; }
+}
+
+@media (max-width: 767px) {
+  /* The bar's buttons, and the room the bar takes: them, its top line and the safe area. */
+  :root { --bar: 60px; --bar-space: calc(var(--bar) + 1px + env(safe-area-inset-bottom)); }
+  .shell-page { padding: 0; }
+  .shell-page.in-family { padding-bottom: var(--bar-space); }
+  /* Keeps a focused control from hiding behind the bar. */
+  :root:has(.shell-bar) { scroll-padding-bottom: var(--bar-space); }
+
+  .shell-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo actions"; column-gap: 8px; row-gap: 0; padding: 14px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left)); }
+  .shell-nav { display: none; }
+  .shell-logo { line-height: 24px; }
+  /* The family name sits under the logo; its touch area reaches up over the logo and down to the tabs. */
+  .in-family .shell-header { grid-template-areas: "logo actions" "family actions"; padding-top: 8px; padding-bottom: 0; }
+  .shell-family { margin-top: -10px; font-size: 14px; }
+  .appearance-button { width: 44px; padding: 0; }
+  .appearance-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .shell-add { padding: 0 16px; }
+
+  .month-tabs { padding: 0 12px; }
+  .month-tabs button { min-width: 56px; }
+
+  .shell-sheet { padding: 24px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left)); border-width: 1px 0 0; border-radius: 0; }
+
+  .shell-bar { position: fixed; z-index: 4; right: 0; bottom: 0; left: 0; display: flex; gap: 0; margin: 0; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: visible; border-top: 1px solid var(--line); background: var(--sheet); }
+  .shell-bar > button, .shell-more > button { display: grid; flex: 1; justify-items: center; align-content: center; gap: 3px; min-width: 0; height: var(--bar); padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--sec); font-size: 12px; font-weight: 400; }
+  .shell-bar > button[aria-current], .shell-more > button[aria-current] { color: var(--ink); font-weight: 600; }
+  /* The ring goes inside, where the screen edge cannot cut it off. */
+  .shell-bar > button:focus-visible, .shell-more > button:focus-visible { outline-offset: -4px; }
+  .shell-more { display: flex; flex: 1; min-width: 0; }
+  .shell-more-menu { right: max(8px, env(safe-area-inset-right)); bottom: calc(100% + 8px); gap: 2px; padding: 8px; }
+  .shell-more-menu button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 400; text-align: left; }
+  .shell-more-menu button:hover { background: var(--head); filter: none; }
+  .shell-more-menu button[aria-current="page"] { background: var(--sel); font-weight: 600; }
+}
+
+/* Windows high contrast drops shadows, so the chosen option gets a real outline there. */
+@media (forced-colors: active) {
+  .appearance-mode[aria-pressed="true"], .appearance-swatch[aria-pressed="true"], .month-tabs button[aria-pressed="true"] { border: 3px solid; }
+}

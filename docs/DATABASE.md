@@ -35,3 +35,12 @@ pg_restore -h 127.0.0.1 -p 15432 -U postgres -d hometally_restore hometally-back
 ```
 
 The same commands work in a POSIX shell. The bundled Windows package may omit client utilities. Install PostgreSQL client tools separately if needed. Restore into a new database and verify it before switching connections. No automatic reset is provided.
+
+## Databases on this server
+
+| Name | Use |
+| --- | --- |
+| `hometally` | The real data |
+| `hometally_test`, `hometally_e2e_test` | Made-up data for the backend and browser tests. They exist only after a test run, are erased on every run, and can be deleted at any time |
+
+The test helper refuses any database whose name does not end in `_test`. Never give real data such a name.

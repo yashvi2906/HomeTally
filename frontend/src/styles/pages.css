@@ -1,0 +1,105 @@
+/* The five pages and the dialogs. Sizes and the table style follow docs/design/mix-desktop.html and mix-phone.html. */
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 24px; }
+.page-title { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.page-heading { margin: 32px 0 10px; font-size: 18px; font-weight: 600; }
+.page-note { max-width: 65ch; margin: 12px 0 0; color: var(--sec); font-size: 14px; text-wrap: pretty; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); color: var(--ink); font-weight: 500; white-space: nowrap; }
+.button:hover { background: var(--head); text-decoration: none; }
+.button-main { border-color: var(--accent); background: var(--accent); color: var(--on); font-weight: 600; }
+.button-main:hover { background: color-mix(in srgb, var(--accent) 86%, var(--sheet)); }
+.button:disabled { border-color: var(--line); background: var(--head); color: var(--sec); }
+.button-plain { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.button-plain:hover { text-decoration-color: currentColor; }
+
+.dialog label, .filters label, .search { display: grid; align-content: start; gap: 6px; min-width: 0; font-size: 14px; font-weight: 500; }
+.dialog input, .dialog select, .filters input, .filters select, .search input { width: 100%; min-width: 0; height: 44px; margin: 0; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--sec) 75%, var(--sheet)); border-radius: 6px; background: var(--sheet); color: var(--ink); font-size: 16px; font-weight: 400; }
+.search { max-width: 420px; margin: 0 0 16px; }
+
+/* A problem is told apart by its frame and its words, not by a colour. */
+.alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 500; }
+
+.empty-state { display: grid; justify-items: start; gap: 12px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--sec); }
+.empty-state p { max-width: 55ch; margin: 0; }
+
+.ruled { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.ruled > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; min-height: 46px; padding: 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.ruled > li.ruled-action { padding: 0; }
+.ruled strong { font-weight: 500; }
+.ruled .sub { color: var(--sec); font-size: 14px; }
+.row-open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; background: transparent; color: var(--ink); font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+.row-open:hover { background: var(--head); }
+.row-open:focus-visible { outline-offset: -2px; }
+
+.table-frame { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+.data-table { width: 100%; }
+.data-table th, .data-table td { height: 46px; padding: 4px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; }
+.data-table tr > :last-child { border-right: 0; }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table thead th { height: 40px; background: var(--head); color: var(--sec); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.data-table tbody tr:hover { background: var(--head); }
+.data-table .num { text-align: right; white-space: nowrap; }
+.data-table .nowrap { white-space: nowrap; }
+.data-table .title { font-weight: 500; overflow-wrap: anywhere; }
+.data-table td.actions { width: 1%; padding-top: 0; padding-bottom: 0; }
+.money-in { color: var(--accent); }
+.mark { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--sec); font-size: 12px; font-weight: 500; }
+.is-cancelled .amount-cell { color: var(--sec); text-decoration: line-through; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0; }
+.filters label { flex: 1 1 160px; max-width: 280px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; padding: 0; color: var(--sec); font-size: 14px; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; }
+.series-income { background: var(--c0); forced-color-adjust: none; }
+.series-spending { background: var(--c1); forced-color-adjust: none; }
+/* Fixed side columns, so that every bar is measured along the same length. */
+.month-bars { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.month-bars h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.bar-rows { display: grid; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 5em minmax(0, 1fr) var(--amount-width); align-items: center; gap: 12px; font-size: 14px; }
+.bar-row .amount { text-align: right; white-space: nowrap; }
+.bar { display: block; height: 12px; border-radius: 3px; }
+
+.dialog { width: min(480px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 0; overflow: auto; overscroll-behavior: contain; scroll-padding: 64px 0 150px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+:root:has(.dialog[open]) { overflow: hidden; }
+/* Head and foot stay while the fields scroll, so Close, the error and Save are always in view. */
+.dialog-head { position: sticky; top: 0; z-index: 1; background: var(--sheet); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 4px 24px; }
+.dialog-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.dialog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink); }
+.dialog-close:hover { background: var(--head); }
+.dialog-close:disabled { color: var(--sec); }
+.dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 24px 4px; }
+.dialog-body .page-note { margin: 0; }
+.member-row { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.member-row .button-plain { justify-self: start; }
+.dialog-foot { position: sticky; bottom: 0; display: grid; gap: 12px; padding: 12px 24px 20px; background: var(--sheet); }
+.dialog-foot .alert { margin: 0; }
+
+@media (max-width: 767px) {
+  .page-title { font-size: 25px; }
+  .dialog-head { padding-left: 16px; }
+  .dialog-body, .dialog-foot { padding-left: 16px; padding-right: 16px; }
+
+  /* Two-line rows, as in mix-phone.html. The roles in the markup keep it a table for screen readers. */
+  .table-frame { overflow: visible; border: 0; border-radius: 0; }
+  .data-table, .data-table tbody { display: block; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .data-table tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  /* Ends the first line after the name and the amount. */
+  .data-table tbody tr::after { content: ''; order: 1; flex-basis: 100%; }
+  .data-table tbody td { order: 2; height: auto; padding: 0; border: 0; color: var(--sec); font-size: 14px; }
+  .data-table tbody td.title { order: 0; flex: 1 1 0; min-width: 0; color: var(--ink); font-size: 16px; }
+  .data-table tbody td.amount-cell { order: 0; color: var(--ink); font-size: 16px; font-weight: 500; }
+  .data-table tbody td[data-label]::before { content: attr(data-label) ' '; }
+  /* The button keeps its 44px for the thumb without making the second line taller. */
+  .data-table tbody td.actions { order: 3; width: auto; margin: -12px 0 -12px auto; }
+  .data-table tbody td:empty { display: none; }
+
+  .filters label { max-width: none; }
+  .filters .button { flex: 1 1 100%; }
+  .month-bars { grid-template-columns: minmax(0, 1fr); }
+  .bar-row { gap: 8px; }
+}
