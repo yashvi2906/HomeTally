@@ -1,13 +1,13 @@
 # Database operations
 
-The default connection is `postgresql+psycopg://postgres@127.0.0.1:55432/hometally`. Override it using the `DATABASE_URL` environment variable in the shell running Alembic and the API. The example cluster is for local development only.
+The default connection is `postgresql+psycopg://postgres@127.0.0.1:15432/hometally`. Override it using the `DATABASE_URL` environment variable in the shell running Alembic and the API. The example cluster is for local development only.
 
 Windows commands from the project root
 
 ```powershell
 $bin = './database/node_modules/@embedded-postgres/windows-x64/native/bin'
 & "$bin/pg_ctl.exe" -D ./database/pgdata status
-& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log -o "-p 55432" start
+& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log -o "-p 15432" start
 ./.venv/Scripts/python.exe database/create_database.py
 Set-Location backend
 ../.venv/Scripts/alembic.exe upgrade head
@@ -29,9 +29,9 @@ cd backend
 Use `pg_dump` and `pg_restore` from your PostgreSQL installation for backups and restoration. For example, with the PostgreSQL client tools on PATH
 
 ```powershell
-pg_dump -h 127.0.0.1 -p 55432 -U postgres -Fc -f hometally-backup.dump hometally
-createdb -h 127.0.0.1 -p 55432 -U postgres hometally_restore
-pg_restore -h 127.0.0.1 -p 55432 -U postgres -d hometally_restore hometally-backup.dump
+pg_dump -h 127.0.0.1 -p 15432 -U postgres -Fc -f hometally-backup.dump hometally
+createdb -h 127.0.0.1 -p 15432 -U postgres hometally_restore
+pg_restore -h 127.0.0.1 -p 15432 -U postgres -d hometally_restore hometally-backup.dump
 ```
 
 The same commands work in a POSIX shell. The bundled Windows package may omit client utilities. Install PostgreSQL client tools separately if needed. Restore into a new database and verify it before switching connections. No automatic reset is provided.

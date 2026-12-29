@@ -19,11 +19,11 @@ logging.basicConfig(filename=LOGS / "supervisor.log", level=logging.INFO,
 FLAGS = subprocess.CREATE_NO_WINDOW
 children = {}
 env = os.environ.copy()
-env["DATABASE_URL"] = "postgresql+psycopg://postgres@127.0.0.1:55432/hometally"
+env["DATABASE_URL"] = "postgresql+psycopg://postgres@127.0.0.1:15432/hometally"
 
 def database_ready():
     try:
-        with psycopg.connect("postgresql://postgres@127.0.0.1:55432/hometally",
+        with psycopg.connect("postgresql://postgres@127.0.0.1:15432/hometally",
                              connect_timeout=2):
             return True
     except psycopg.Error:
@@ -44,7 +44,7 @@ def ensure_database():
     if status.returncode != 0:
         result = subprocess.run(
             [str(PG), "-D", str(DATA), "-l", str(LOGS / "postgres.log"),
-             "-o", "-p 55432", "start"], capture_output=True, creationflags=FLAGS)
+             "-o", "-p 15432", "start"], capture_output=True, creationflags=FLAGS)
         logging.info("PostgreSQL start returned %s", result.returncode)
     return database_ready()
 

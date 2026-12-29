@@ -24,7 +24,7 @@ View status with `Get-ScheduledTask -TaskName 'HomeTally Local Supervisor'`. Log
 
 ## Windows setup
 
-Install Python 3.13 and Node.js 18 or newer with npm. From the project directory, run the following commands in PowerShell. The scripts under `scripts/` provide equivalent shortcuts where script execution is permitted.
+Install Python 3.12 or newer and Node.js 22.12 or newer with npm. From the project directory, run the following commands in PowerShell. The scripts under `scripts/` provide equivalent shortcuts where script execution is permitted.
 
 ```powershell
 python -m venv .venv
@@ -42,7 +42,7 @@ Start PostgreSQL with the following commands. Initialize the cluster only if `da
 ```powershell
 $bin = './database/node_modules/@embedded-postgres/windows-x64/native/bin'
 & "$bin/initdb.exe" -D ./database/pgdata -U postgres -E UTF8 --locale=C
-& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log -o "-p 55432" start
+& "$bin/pg_ctl.exe" -D ./database/pgdata -l ./database/postgres.log -o "-p 15432" start
 ./.venv/Scripts/python.exe database/create_database.py
 Set-Location backend
 ../.venv/Scripts/alembic.exe upgrade head

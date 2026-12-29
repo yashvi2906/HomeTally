@@ -1,6 +1,6 @@
 import psycopg
 
-with psycopg.connect("postgresql://postgres@127.0.0.1:55432/postgres",
+with psycopg.connect("postgresql://postgres@127.0.0.1:15432/postgres",
                      autocommit=True, connect_timeout=5) as connection:
     exists = connection.execute(
         "SELECT 1 FROM pg_database WHERE datname = 'hometally'"
