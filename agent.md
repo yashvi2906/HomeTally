@@ -15,12 +15,14 @@ Last updated: 30 December 2026. This section is the live tracker. Everything bel
 ### Where things stand
 
 - **Goal:** finish HomeTally so it runs completely on this PC. Cloud deployment is not part of the goal.
-- **Copy:** `C:/Users/admin/Desktop/HomeTally`, branch `rajiv-dev`, from commit `04dcc13`. Claude made one local commit, `b6097dd`, for task 1. Rajiv then ruled that only he commits, and chose to leave this one as it is. Everything after it is left uncommitted for him. Nothing is pushed.
+- **Copy:** `C:/Users/admin/Desktop/HomeTally`, branch `rajiv-dev`, from commit `04dcc13`. Claude made one local commit, `b6097dd`, for task 1. Rajiv then ruled that only he commits, and chose to leave this one as it is. The rest of phase 1 is in commit `c0fa3e1`, which is on GitHub.
+- **Branches:** development happens on `rajiv-dev`. Finished work goes from there into `main`, where Rajiv's friend copies, reviews and changes it. Before new work starts, and before each merge, bring changes from `main` into `rajiv-dev` (`git pull --no-rebase origin main`), so neither side overwrites the other. Rajiv does this, not Claude.
+- **For anyone whose copy is older than phase 1:** the database port changed from 55432 to 15432 and packages were added. Run `scripts/stop-db.ps1` before pulling, then `scripts/setup.ps1` after. The saved data stays in `database/pgdata`.
 - **Works today:** everything under "Current scope" below, in the new design, on desktop and phone sizes. Checks on 30 December 2026: backend 110 passed on PostgreSQL (101 passed and 9 skipped on SQLite), 77 unit tests, 96 browser tests in Chromium and WebKit, `npm audit` 0, and two final reviews approved.
 - **Set up here:** the app is installed and runs on this PC. The database `hometally` is empty; all made-up data was deleted. `scripts/setup.ps1` was changed after its last full run and has not been run again since.
 - **Design:** approved on 29 December 2026. See [the design](docs/superpowers/specs/2026-12-29-new-ui-design.md) and the clickable mock-ups in `docs/design/`.
 - **How to run it:** the PowerShell commands are in [run.txt](run.txt).
-- **Now:** [phase 1](docs/superpowers/plans/2026-12-29-phase-1-run-here-and-new-ui.md) is finished and waits for Rajiv to commit.
+- **Now:** [phase 1](docs/superpowers/plans/2026-12-29-phase-1-run-here-and-new-ui.md) is finished and committed. Rajiv is bringing it into `main`.
 - **Next step:** paused by Rajiv on 30 December 2026. When he wants to go on: a plan for sign-in, roles and invitations (W05, W06). It needs the answer to Q5.
 
 ### Problems confirmed on 29 December 2026
@@ -80,6 +82,7 @@ Status is To do, In progress, Done or Blocked.
 | Date | Decision | Why |
 | --- | --- | --- |
 | 30 Dec 2026 | Entries and account openings cannot be dated after today | The month tabs end with the current month, so such an entry would vanish while the balance changes. Planning ahead belongs to recurring entries (W13). Claude's decision, open to change |
+| 30 Dec 2026 | Develop on `rajiv-dev`, review on `main` | Rajiv's choice. His friend copies the work from `main` and can change or review it there |
 | 30 Dec 2026 | Reports are exported to Excel only, no PDF | Rajiv's choice. The CSV download that exists today stays until the Excel export replaces it |
 | 30 Dec 2026 | Family invitations use a code, not email | Rajiv's choice. No paid service is needed |
 | 30 Dec 2026 | Only Rajiv commits and pushes | Rajiv's rule. Changes are left uncommitted, with a note of what is ready |
@@ -143,6 +146,7 @@ Rajiv asked to see a mix of 4 and 1 before deciding. It is on the same canvas, i
 - **30 Dec 2026.** Tasks 2, 3 and 4 done and checked: backend tests run on SQLite (40 passed, 8 skipped) and PostgreSQL (48 passed), saving is safe when requests repeat, frontend tools updated with 7 unit tests. All uncommitted, for Rajiv.
 - **30 Dec 2026.** Tasks 5, 6, 7 and 10 done and reviewed: backend split into modules, month summary and statement (SQLite 80 passed and 8 skipped, PostgreSQL 88 passed), safe retry with browser tests (8 passed in Chromium and WebKit), and the 3D pie. Added `run.txt`. The app runs for Rajiv with a made-up family in the database `hometally_demo_test`. Tasks 8 and 9 in progress.
 - **30 Dec 2026.** Tasks 8, 9, 11, 12 and 13 done. The final review found a critical old fault (P15) and P16 to P18; all fixed and reviewed again. All made-up data and test databases deleted at Rajiv's request. Phase 1 finished, uncommitted.
+- **30 Dec 2026.** Phase 1 committed as `c0fa3e1` and pushed to `rajiv-dev`. Rajiv asked to bring it into `main`. Checked first: `main` has nothing that `rajiv-dev` lacks, so there can be no conflict; no secrets or installed files are in the commit; 101 backend tests passed and 9 skipped on SQLite, 77 unit tests and the build passed. PostgreSQL and browser tests were not repeated.
 
 ---
 
